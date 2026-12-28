@@ -37,7 +37,7 @@ if(!window.THREE||!THREE.OrbitControls){$('out').textContent='3D 元件載入失
 // 名稱: [起點x, 起點z, 終點x, 樓層, 顏色, 說明, 終點z, 寬, 走廊面]（依官網校園平面圖估繪，上方為北）
 const B={華樓:[-54,-49,-54,6,0xe9e9e4,'民國76年完工。',-15,36,1],智樓:[-49,-15,-49,4,0xe8a06a,'民國64年完工。大門穿堂在此。',37,20,1],仁樓:[-39,31,11,4,0x9fc27a,'民國66年完工。',31,12,1],誠樓:[2,-9,2,4,0xf0c95a,'民國75年完工。',25,15,-1],勇樓:[10,1,67,4,0x8fb8dd,'民國71年完工。',1,12,1]};
 // 樓層 0 = B1；班級以三位數班號表示
-const P={華樓:{0:'游泳池',3:'校長室 教務處 會議室 圖書室 油印室 科任教師休息室',4:'音樂教室 自然教室',5:'活動中心'},智樓:{0:'多功能教室 家長會 幼童軍團部',1:'人事室 會計室 總務處 視聽教室',2:'教師會 社會教室 英語教室',3:'601 602 603 科任教師休息室 美勞教室',4:'606 607 科任教師休息室 美勞教室'},仁樓:{0:'多功能教室 桌球教室',1:'101 102 103 104',2:'404 405 406 407',3:'604 401 402 403',4:'605 501 502 503'},誠樓:{0:'舞蹈教室',1:'學務處 輔導室 健康中心',2:'105 106 107',3:'301 302 303',4:'電腦教室(一) 電腦教室(二)'},勇樓:{0:'',1:'多功能教室 201 202 203',2:'204 205 206 207',3:'304 305 306 307',4:'504 505 506 507'}};
+const P={華樓:{0:'游泳池',3:'校長室 教務處 會議室 圖書室 油印室 科任教師休息室',4:'音樂教室 自然教室',5:'活動中心'},智樓:{0:'多功能教室 家長會 幼童軍團部',1:'人事室 會計室 總務處 金聚點',2:'教師會 社會教室 英語教室',3:'601 602 603 科任教師休息室 美勞教室',4:'606 607 科任教師休息室 美勞教室'},仁樓:{0:'多功能教室 桌球教室',1:'101 102 103 104',2:'404 405 406 407',3:'604 401 402 403',4:'605 501 502 503'},誠樓:{0:'舞蹈教室',1:'學務處 輔導室 健康中心',2:'105 106 107',3:'301 302 303',4:'電腦教室(一) 電腦教室(二)'},勇樓:{0:'',1:'多功能教室 201 202 203',2:'204 205 206 207',3:'304 305 306 307',4:'504 505 506 507'}};
 const fl=f=>f?f+' 樓':'B1',D=[],all=Object.values(P).flatMap(o=>Object.values(o).join(' ').split(' '));
 for(const b in P)for(const f in P[b]){const l=P[b][f].split(' ').filter(Boolean),L=Math.hypot(B[b][2]-B[b][0],B[b][6]-B[b][1]);l.forEach((r,i)=>{let n=/^\d{3}$/.test(r)?'一二三四五六'[r[0]-1]+'年級 '+r+'班':r;if(all.filter(x=>x===r).length>1)n+=`（${b}${f>0?f+'F':'B1'}）`;D.push([n,b,+f,(i-(l.length-1)/2)*L*.8/l.length])})}
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(42,1,1,2000),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
@@ -131,6 +131,12 @@ for(let i=0;i<19;i++){const x=20+i*2.8;box(.3,1.6,.3,0x6b5138,x,.8,9.4);ball([0x
 for(let i=0;i<10;i++){const x=70+(i%2)*4,z=-2+i*1.7;ball([0x3f7d3a,0x356b33][i%2],2,x,2.4,z)}
 const wall=[0xd8d2c6,0xc9b7a8,0xe2dccf,0xbfb6a8],roof=[0xe6dfb8,0xc7cdd1,0x7d3f4c,0xb9cfa8,0xb8554a,0xeeeae0];
 for(const[z,n0]of[[22.5,0],[39.5,3]])for(let i=0;i<6;i++){const x=23+i*8,h=6+((i+n0)*5)%7,d=13;box(7,h,d,wall[(i+n0)%4],x,h/2,z);for(let j=0;j<3;j++)box(7.3,.5,d/3-.2,roof[(i*2+j+n0)%6],x,h+.3,z-d/3+j*d/3);box(1.4,1.2,1.4,0x9aa3a8,x+1.6,h+1.1,z-3);for(let y=1.6;y<h-1;y+=2.6)box(5.6,1.1,.12,0x56636e,x,y,z-d/2-.05)}}
+{const c=document.createElement('canvas');c.width=512;c.height=80;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('愛國東路79巷',256,42,500);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(32,5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.rotation.set(-Math.PI/2,0,-Math.PI/2);m.position.set(-84,-1,-24);S.add(m)}
+{const c=document.createElement('canvas');c.width=640;c.height=80;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('金山南路二段31巷',320,42,630);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(40,5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.rotation.x=-Math.PI/2;m.position.set(-8,-1,-57);S.add(m)}
+{const c=document.createElement('canvas');c.width=256;c.height=80;const g=c.getContext('2d');g.fillStyle='#fff';g.font='bold 60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('麗水街',128,42,250);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(19,6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));m.rotation.set(-Math.PI/2,0,-Math.PI/2);m.position.set(83,-1,-22);S.add(m)}
 label('操場',V(20,4,-28));{const c=document.createElement('canvas');c.width=1040;c.height=280;const g=c.getContext('2d'),R=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
 R('#e9c9bb',0,0,1040,280);for(let f=0;f<4;f++)for(let x=12,i=0;x<1030;x+=40,i++){const y=38+f*62;R('#6b4a3a',x,y,30,34);for(let j=4;j<34;j+=6)R('#3e2b24',x,y+j,30,2);if((i+f*2)%3==0){R('#8fa39a',x+5,y+38,20,20);R('#c8713f',x+10,y+43,10,10)}}
 for(let x=2;x<1040;x+=40)R('#f7f4ee',x,30,7,250);R('#575c93',0,0,1040,30);for(let x=30;x<1040;x+=100)R('#333745',x,12,12,24);
@@ -179,7 +185,7 @@ function showFloor(n,f){$('bs').value=n;$('fs').innerHTML='<option value="0">全
  floors.forEach(m=>m.visible=!(f&&m.userData.n===n&&m.userData.i>f));
  $('info').textContent=B[n]?`${n}：${B[n][5]} 目的地：${D.filter(r=>r[1]===n&&(!f||r[2]===f)).map(r=>r[0]).join('、')||'無'}`:''}
 function view(v){walking=false;const k=Math.max(1,1.3/C.aspect);O.target.set(-3,0,-4);v?C.position.set(-3,175*k,-3.9):C.position.set(-3,105*k,115*k);O.update()}
-const alias={圖書館:'圖書室',保健室:'健康中心',護理室:'健康中心',禮堂:'活動中心',泳池:'游泳池',校長:'校長室',註冊:'教務處',出納:'總務處'},zh='一二三四五六七';
+const alias={視聽教室:'金聚點',圖書館:'圖書室',保健室:'健康中心',護理室:'健康中心',禮堂:'活動中心',泳池:'游泳池',校長:'校長室',註冊:'教務處',出納:'總務處'},zh='一二三四五六七';
 const num=c=>zh.includes(c)?zh.indexOf(c)+1:+c;
 function find(raw){let q=raw.replace(/\s/g,'');q=alias[q]||q;
  const m=q.match(/^([1-6一二三四五六])年級?([1-7一二三四五六七])班$/);if(m)q=num(m[1])+'0'+num(m[2]);
